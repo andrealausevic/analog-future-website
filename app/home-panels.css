@@ -145,6 +145,7 @@
 }
 
 .af-home--panels .af-hero__context {
+  text-transform: none;
   position: static;
   display: flex;
   flex-wrap: wrap;
