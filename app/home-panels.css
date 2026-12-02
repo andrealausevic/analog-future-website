@@ -167,6 +167,7 @@
 }
 
 .af-home--panels .af-hero h1 em {
+  margin-top: .14em;
   margin-left: .6em;
   color: var(--af-lavender);
 }
