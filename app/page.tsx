@@ -153,7 +153,7 @@ export default function Home() {
       <div className="af-panel-spacer" aria-hidden="true" />
 
       <div className="af-panel-anchor" id="work" aria-hidden="true" />
-      <section className="af-work af-panel" aria-labelledby="af-work-title">
+      <section className="af-work af-panel" aria-labelledby="af-work-title" data-no-motion>
         <a className="af-panel__tab" href="#work">
           <span className="af-panel__tab-number" aria-hidden="true">02</span>
           <span>Selected work</span>
