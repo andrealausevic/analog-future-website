@@ -144,7 +144,7 @@ export default function Home() {
                 engineering and storytelling to create expressive systems that work.
               </p>
               <a className="af-studio-teaser__link" href="/studio">
-                More about the studio <span aria-hidden="true">↗</span>
+                More about the studio <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></span>
               </a>
             </div>
           </div>
@@ -245,12 +245,12 @@ export default function Home() {
             <p className="af-section-label af-micro">04 / Start something</p>
             <a className="af-footer__cta" href={`mailto:${contactEmail}`}>
               <span>Have an idea that needs form?</span>
-              <span><em>Let&apos;s talk</em> <span aria-hidden="true">↗</span></span>
+              <span><em>Let&apos;s talk</em> <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></span></span>
             </a>
             <div className="af-footer__meta">
               <Wordmark href="#top" />
               <span className="af-footer__location">
-                New York · Berlin · <a href="/studio">Studio ↗</a>
+                New York · Berlin · <a href="/studio">Studio <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></a>
               </span>
               <a className="af-footer__email" href={`mailto:${contactEmail}`}>{contactEmail}</a>
               <a className="af-footer__back" href="#top">Back to top ↑</a>
