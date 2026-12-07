@@ -35,16 +35,16 @@
 }
 
 .af-home--panels > .af-manifesto {
-  border-top-left-radius: 0;
-  --af-panel-level: 1;
-  --af-tab-index: 0;
+  --af-panel-level: 2;
+  --af-tab-index: 1;
   --af-panel-color: var(--af-paper);
   --af-panel-edge: rgba(255, 255, 255, .3);
 }
 
 .af-home--panels > .af-work {
-  --af-panel-level: 2;
-  --af-tab-index: 1;
+  border-top-left-radius: 0;
+  --af-panel-level: 1;
+  --af-tab-index: 0;
   --af-panel-color: var(--af-paper);
   --af-panel-edge: rgba(255, 255, 255, .3);
 }
@@ -427,7 +427,7 @@
     box-shadow: 0 -10px 28px rgba(0, 0, 0, .13);
   }
 
-  .af-home--panels > .af-manifesto { border-top: 0; border-top-left-radius: 0; }
+  .af-home--panels > .af-work { border-top: 0; border-top-left-radius: 0; }
 
   .af-studio-teaser { margin-top: 1.25rem; }
   .af-home--panels .af-feature-project { height: auto; }
