@@ -252,7 +252,7 @@
 }
 
 .af-home--panels .af-manifesto h2 {
-  font-size: clamp(2.55rem, 3.587vw, 3.06rem);
+  font-size: clamp(2.04rem, 2.8696vw, 2.448rem);
 }
 
 .af-studio-teaser {
@@ -449,11 +449,11 @@
     margin-top: .75rem;
   }
   .af-home--panels .af-approach__inner { min-height: auto; }
-  .af-home--panels .af-manifesto h2 { font-size: clamp(2.2525rem, 6.8vw, 3.4rem); }
+  .af-home--panels .af-manifesto h2 { font-size: clamp(1.802rem, 5.44vw, 2.72rem); }
 }
 
 @media (max-width: 576px) {
-  .af-home--panels .af-manifesto h2 { font-size: clamp(2.0825rem, 10.2vw, 2.89rem); }
+  .af-home--panels .af-manifesto h2 { font-size: clamp(1.666rem, 8.16vw, 2.312rem); }
   .af-home--panels .af-feature-project__content { padding-block: 1.5rem; }
   .af-home--panels .af-feature-project h3 { margin-top: 2rem; }
   .af-home--panels .af-feature-project__services { margin-top: 2rem; }
@@ -608,4 +608,16 @@
     white-space: nowrap;
     text-align: right;
   }
+}
+
+/* Section tabs supply the titles; content retains its intended grid position. */
+.af-home--panels .af-manifesto h2 { grid-column: 2 / -1; }
+.af-home--panels .af-approach h2 {
+  grid-column: 1 / -1;
+  max-width: 46rem;
+  margin: 0;
+  justify-self: start;
+}
+@media (max-width: 832px) {
+  .af-home--panels .af-manifesto h2 { grid-column: 1 / -1; }
 }

@@ -132,7 +132,6 @@ export default function Home() {
         </a>
         <div className="af-panel__clip">
           <div className="af-manifesto__inner">
-            <p className="af-section-label af-micro">01 / What we do</p>
             <h2 id="af-manifesto-title">
               Technology moves quickly. People still need design they can understand, trust, and feel.
             </h2>
@@ -152,17 +151,13 @@ export default function Home() {
       <div className="af-panel-spacer" aria-hidden="true" />
 
       <div className="af-panel-anchor" id="work" aria-hidden="true" />
-      <section className="af-work af-panel" aria-labelledby="af-work-title" data-no-motion>
+      <section className="af-work af-panel" aria-label="Selected work" data-no-motion>
         <a className="af-panel__tab" href="#work">
           <span className="af-panel__tab-number" aria-hidden="true">02</span>
           <span>Selected work</span>
         </a>
         <div className="af-panel__clip">
           <div className="af-work__inner">
-            <h2 id="af-work-title" className="af-section-label af-micro" data-no-motion>
-              02 / Selected work
-            </h2>
-
             <article className="af-feature-project" data-no-motion>
               <a className="af-feature-project__artwork" href="/work/cadence">
                 <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
@@ -218,7 +213,6 @@ export default function Home() {
         </a>
         <div className="af-panel__clip">
           <div className="af-approach__inner">
-            <p className="af-section-label af-micro">03 / How we work</p>
             <h2 id="af-approach-title">
               We bring design, storytelling, and engineering into one shared
               process, from shaping the idea to building the finished system.
@@ -241,7 +235,6 @@ export default function Home() {
         </a>
         <div className="af-panel__clip">
           <div className="af-footer__inner">
-            <p className="af-section-label af-micro">04 / Start something</p>
             <a className="af-footer__cta" href={`mailto:${contactEmail}`}>
               <span>Have an idea that needs form?</span>
               <span><em>Let&apos;s talk</em> <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></span></span>
