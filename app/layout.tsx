@@ -21,6 +21,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" href="/fonts/Karla-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/InstrumentSans-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+      </head>
       <body>{children}<SiteMotion /></body>
     </html>
   );

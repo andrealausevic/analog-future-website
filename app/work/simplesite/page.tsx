@@ -25,7 +25,7 @@ const stages = [
 ] as const;
 
 const metrics = [
-  ["1,892", "Project records", "Munich database"],
+  ["21,340", "Photos", "AFRY database"],
   ["05", "Site languages", "German, English, Polish, Croatian, Bosnian"],
   ["Offline", "Field capture", "Syncs when connection returns"],
   ["Live", "iOS release", "Mobile and web product in use"],

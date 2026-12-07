@@ -29,6 +29,7 @@
   z-index: var(--af-panel-level);
   overflow: visible;
   border-top: 1px solid var(--af-panel-edge);
+  border-left: 1px solid var(--af-panel-edge);
   border-radius: var(--af-panel-radius) var(--af-panel-radius) 0 0;
   box-shadow: 0 -18px 48px rgba(0, 0, 0, .2);
 }
