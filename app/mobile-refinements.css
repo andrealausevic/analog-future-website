@@ -26,6 +26,7 @@ main :is(.cadence-hero__meta, .cubed-meta, .earthen-hero__meta,
     height: auto;
     min-height: 0;
     overflow: visible;
+    border-left: 0;
     border-radius: 0;
     box-shadow: none;
   }
