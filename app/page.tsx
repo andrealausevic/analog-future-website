@@ -227,11 +227,10 @@ export default function Home() {
         </a>
         <div className="af-panel__clip">
           <div className="af-footer__inner">
-            <a className="af-footer__cta" href={`mailto:${contactEmail}`}>
+            <a className="af-footer__cta" href={`mailto:${contactEmail}`} title={`Email ${contactEmail}`}>
               <span>Have an idea that needs form?</span>
               <span><em>Let&apos;s talk</em> <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></span></span>
             </a>
-            <a className="af-footer__quick-contact" href={`mailto:${contactEmail}`}>Just a question? Email us</a>
             <div className="af-footer__meta">
               <Wordmark href="#top" />
               <span className="af-footer__location">
