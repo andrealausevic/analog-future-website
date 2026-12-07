@@ -52,9 +52,9 @@
 .af-home--panels > .af-approach {
   --af-panel-level: 3;
   --af-tab-index: 2;
-  --af-panel-color: var(--af-paper);
-  --af-tab-edge: rgba(255, 255, 255, .3);
-  --af-tab-ink: var(--af-ink);
+  --af-panel-color: var(--af-lavender-light);
+  --af-tab-edge: var(--af-panel-edge);
+  --af-tab-ink: var(--af-charcoal);
   --af-panel-edge: rgba(41, 42, 39, .32);
 }
 
@@ -95,15 +95,6 @@
   text-transform: uppercase;
 }
 
-.af-panel__tab-number {
-  padding-right: .75rem;
-  border-right: 1px solid currentColor;
-  font-size: .5625rem;
-  font-variant-numeric: tabular-nums;
-  opacity: .65;
-}
-
-.af-panel__tab[aria-current="location"] .af-panel__tab-number { opacity: 1; }
 .af-panel__tab[aria-current="location"] > span:last-child {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -420,8 +411,6 @@
     letter-spacing: .04em;
   }
 
-  .af-panel__tab-number { display: none; }
-
   .af-home--panels > .af-panel {
     border-radius: 20px 20px 0 0;
     box-shadow: 0 -10px 28px rgba(0, 0, 0, .13);
@@ -638,24 +627,36 @@
   text-underline-offset: .15em;
 }
 
-/* Tabs and their full-width surfaces share one continuous edge. */
+/* The card surface sits in front of its tab, covering the join. */
 .af-home--panels > .af-panel {
   margin-inline: 0;
   width: 100%;
+  border-top: 0;
   border-radius: 0;
   box-shadow: none;
 }
-.af-home--panels .af-panel__clip { border-radius: 0; }
+.af-home--panels .af-panel__clip {
+  position: relative;
+  z-index: 1;
+  border-radius: 0;
+  background: inherit;
+  background-blend-mode: inherit;
+}
 .af-home--panels .af-panel__tab {
+  z-index: 0;
   left: calc(var(--af-tabs-left) + var(--af-tab-index) * (var(--af-tab-width) + var(--af-tab-gap)) - 1px);
-  transform: translateY(-1px);
+  transform: none;
   box-shadow: none;
+  background-image: var(--af-background-grain);
+  background-size: 256px 256px;
+  background-repeat: repeat;
+  background-blend-mode: soft-light;
 }
 .af-home--panels .af-panel__tab::after {
   content: "";
   position: absolute;
   inset: auto 0 -2px;
   height: 3px;
-  background: var(--af-panel-color);
+  background: inherit;
   pointer-events: none;
 }

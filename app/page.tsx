@@ -119,7 +119,6 @@ export default function Home() {
       <div className="af-panel-anchor" id="work" aria-hidden="true" />
       <section className="af-work af-panel" aria-label="Selected work" data-no-motion>
         <a className="af-panel__tab" href="#work" aria-current="location">
-          <span className="af-panel__tab-number" aria-hidden="true">01</span>
           <span>Selected work</span>
         </a>
         <div className="af-panel__clip">
@@ -174,7 +173,6 @@ export default function Home() {
       <div className="af-panel-anchor" id="studio" aria-hidden="true" />
       <section className="af-manifesto af-panel" aria-labelledby="af-manifesto-title">
         <a className="af-panel__tab" href="#studio">
-          <span className="af-panel__tab-number" aria-hidden="true">02</span>
           <span>What we do</span>
         </a>
         <div className="af-panel__clip">
@@ -200,7 +198,6 @@ export default function Home() {
       <div className="af-panel-anchor" id="approach" aria-hidden="true" />
       <section className="af-approach af-panel" aria-labelledby="af-approach-title">
         <a className="af-panel__tab" href="#approach">
-          <span className="af-panel__tab-number" aria-hidden="true">03</span>
           <span>How we work</span>
         </a>
         <div className="af-panel__clip">
@@ -222,7 +219,6 @@ export default function Home() {
       <div className="af-panel-anchor" id="contact" aria-hidden="true" />
       <footer className="af-footer af-panel">
         <a className="af-panel__tab" href="#contact">
-          <span className="af-panel__tab-number" aria-hidden="true">04</span>
           <span>Start something</span>
         </a>
         <div className="af-panel__clip">
