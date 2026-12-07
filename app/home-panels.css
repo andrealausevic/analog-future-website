@@ -621,3 +621,17 @@
 @media (max-width: 832px) {
   .af-home--panels .af-manifesto h2 { grid-column: 1 / -1; }
 }
+
+/* A quiet email option complements the larger project invitation. */
+.af-home--panels .af-footer__quick-contact {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 1.5rem 0 2rem;
+  font: 400 var(--af-body-size)/var(--af-body-leading) var(--af-body-font);
+  color: var(--af-lavender-light);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+@media (max-width: 832px) {
+  .af-home--panels .af-hero__services li { grid-template-columns: minmax(0, 1fr); }
+}

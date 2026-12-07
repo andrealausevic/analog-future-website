@@ -92,7 +92,7 @@ export default function Home() {
         <div className="af-hero__inner">
           <div className="af-hero__copy">
             <div className="af-hero__context">
-              <p>Independent design &amp; technology studio</p>
+              <p>Independent design and product studio</p>
             </div>
 
             <h1 id="af-home-title">
@@ -103,24 +103,16 @@ export default function Home() {
 
           <ul className="af-hero__services" role="list" aria-label="Studio services">
             <li>
-              <span className="af-hero__service-number" aria-hidden="true">01</span>
               <span className="af-hero__service-name">Brand strategy &amp; identity</span>
             </li>
             <li>
-              <span className="af-hero__service-number" aria-hidden="true">02</span>
               <span className="af-hero__service-name">Digital product design &amp; dev</span>
             </li>
             <li>
-              <span className="af-hero__service-number" aria-hidden="true">03</span>
               <span className="af-hero__service-name">AI products &amp; systems</span>
             </li>
           </ul>
 
-          <a className="af-hero__cue" href="#studio" aria-label="Scroll down to the studio">
-            <svg width="20" height="30" viewBox="0 0 20 30" fill="none" aria-hidden="true">
-              <path d="M10 2v25m-7-7 7 7 7-7" stroke="currentColor" strokeWidth="1" />
-            </svg>
-          </a>
         </div>
       </section>
 
@@ -239,6 +231,7 @@ export default function Home() {
               <span>Have an idea that needs form?</span>
               <span><em>Let&apos;s talk</em> <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></span></span>
             </a>
+            <a className="af-footer__quick-contact" href={`mailto:${contactEmail}`}>Just a question? Email us</a>
             <div className="af-footer__meta">
               <Wordmark href="#top" />
               <span className="af-footer__location">

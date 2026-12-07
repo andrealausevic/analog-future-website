@@ -5,9 +5,9 @@ import "./motion.css";
 import "./mobile-refinements.css";
 
 export const metadata: Metadata = {
-  title: "Analog Future | Design & Product Studio",
+  title: "Analog Future | Design and Product Studio",
   description:
-    "Analog Future is an independent studio creating brand systems, digital products, and visual communication.",
+    "Analog Future is an independent design and product studio.",
   icons: {
     icon: "/favicon.svg?v=2",
     shortcut: "/favicon.svg?v=2",
