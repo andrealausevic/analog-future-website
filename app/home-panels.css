@@ -637,3 +637,25 @@
   text-decoration-thickness: 1px;
   text-underline-offset: .15em;
 }
+
+/* Tabs and their full-width surfaces share one continuous edge. */
+.af-home--panels > .af-panel {
+  margin-inline: 0;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.af-home--panels .af-panel__clip { border-radius: 0; }
+.af-home--panels .af-panel__tab {
+  left: calc(var(--af-tabs-left) + var(--af-tab-index) * (var(--af-tab-width) + var(--af-tab-gap)) - 1px);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+.af-home--panels .af-panel__tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  background: var(--af-panel-color);
+  pointer-events: none;
+}
