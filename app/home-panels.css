@@ -52,9 +52,9 @@
 .af-home--panels > .af-approach {
   --af-panel-level: 3;
   --af-tab-index: 2;
-  --af-panel-color: var(--af-lavender-light);
-  --af-tab-edge: var(--af-panel-edge);
-  --af-tab-ink: var(--af-charcoal);
+  --af-panel-color: var(--af-paper);
+  --af-tab-edge: rgba(255, 255, 255, .3);
+  --af-tab-ink: var(--af-ink);
   --af-panel-edge: rgba(41, 42, 39, .32);
 }
 
@@ -627,7 +627,7 @@
   text-underline-offset: .15em;
 }
 
-/* The card surface sits in front of its tab, covering the join. */
+/* The gray tab ends exactly at the card's single shared top edge. */
 .af-home--panels > .af-panel {
   margin-inline: 0;
   width: 100%;
@@ -652,11 +652,9 @@
   background-repeat: repeat;
   background-blend-mode: soft-light;
 }
-.af-home--panels .af-panel__tab::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -2px;
-  height: 3px;
-  background: inherit;
-  pointer-events: none;
+
+@media (min-width: 833px) {
+  .af-home--panels .af-panel__clip {
+    border-top: 1px solid var(--af-tab-edge, var(--af-panel-edge));
+  }
 }
