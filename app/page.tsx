@@ -116,9 +116,34 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="af-panel-anchor" id="studio" aria-hidden="true" />
+      <section className="af-manifesto af-panel" aria-labelledby="af-manifesto-title">
+        <a className="af-panel__tab" href="#studio" aria-current="location">
+          <span>What we do</span>
+        </a>
+        <div className="af-panel__clip">
+          <div className="af-manifesto__inner">
+            <h2 id="af-manifesto-title">
+              Technology moves quickly. People still need design they can understand, trust, and feel.
+            </h2>
+            <div className="af-studio-teaser">
+              <p className="af-studio-teaser__description">
+                Analog Future brings art direction, brand thinking, and digital
+                product development together. We combine our expertise in
+                engineering and storytelling to create expressive systems that work.
+              </p>
+              <a className="af-studio-teaser__link" href="/studio">
+                More about the studio <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="af-panel-spacer" aria-hidden="true" />
+
       <div className="af-panel-anchor" id="work" aria-hidden="true" />
       <section className="af-work af-panel" aria-label="Selected work" data-no-motion>
-        <a className="af-panel__tab" href="#work" aria-current="location">
+        <a className="af-panel__tab" href="#work">
           <span>Selected work</span>
         </a>
         <div className="af-panel__clip">
@@ -164,31 +189,6 @@ export default function Home() {
               {projects.map((project) => (
                 <ProjectCard key={project.title} {...project} />
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className="af-panel-spacer" aria-hidden="true" />
-
-      <div className="af-panel-anchor" id="studio" aria-hidden="true" />
-      <section className="af-manifesto af-panel" aria-labelledby="af-manifesto-title">
-        <a className="af-panel__tab" href="#studio">
-          <span>What we do</span>
-        </a>
-        <div className="af-panel__clip">
-          <div className="af-manifesto__inner">
-            <h2 id="af-manifesto-title">
-              Technology moves quickly. People still need design they can understand, trust, and feel.
-            </h2>
-            <div className="af-studio-teaser">
-              <p className="af-studio-teaser__description">
-                Analog Future brings art direction, brand thinking, and digital
-                product development together. We combine our expertise in
-                engineering and storytelling to create expressive systems that work.
-              </p>
-              <a className="af-studio-teaser__link" href="/studio">
-                More about the studio <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></span>
-              </a>
             </div>
           </div>
         </div>
