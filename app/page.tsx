@@ -6,6 +6,9 @@ import "./home-panels.css";
 
 const contactEmail = "info@analogfuture.dev";
 
+// Restore this card and its tab when the studio approach is ready.
+const showHowWeWork = false;
+
 const projects = [
   {
     title: "Cubed",
@@ -86,7 +89,7 @@ const process = [
 
 export default function Home() {
   return (
-    <main className="af-home af-home--panels" id="top">
+    <main className="af-home af-home--panels" id="top" data-af-hide-approach={showHowWeWork ? undefined : ""}>
       <MobileHomeNavigation />
       <section className="af-hero" aria-labelledby="af-home-title">
         <div className="af-hero__inner">
@@ -195,26 +198,30 @@ export default function Home() {
       </section>
       <div className="af-panel-spacer" aria-hidden="true" />
 
-      <div className="af-panel-anchor" id="approach" aria-hidden="true" />
-      <section className="af-approach af-panel" aria-labelledby="af-approach-title">
-        <a className="af-panel__tab" href="#approach">
-          <span>How we work</span>
-        </a>
-        <div className="af-panel__clip">
-          <div className="af-approach__inner">
-            <h2 id="af-approach-title">
-              We bring design, storytelling, and engineering into one shared
-              process, from shaping the idea to building the finished system.
-            </h2>
-            <div className="af-process-grid">
-              {process.map((step) => (
-                <ProcessCard key={step.title} {...step} />
-              ))}
+      {showHowWeWork && (
+        <>
+          <div className="af-panel-anchor" id="approach" aria-hidden="true" />
+          <section className="af-approach af-panel" aria-labelledby="af-approach-title">
+            <a className="af-panel__tab" href="#approach">
+              <span>How we work</span>
+            </a>
+            <div className="af-panel__clip">
+              <div className="af-approach__inner">
+                <h2 id="af-approach-title">
+                  We bring design, storytelling, and engineering into one shared
+                  process, from shaping the idea to building the finished system.
+                </h2>
+                <div className="af-process-grid">
+                  {process.map((step) => (
+                    <ProcessCard key={step.title} {...step} />
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-      <div className="af-panel-spacer" aria-hidden="true" />
+          </section>
+          <div className="af-panel-spacer" aria-hidden="true" />
+        </>
+      )}
 
       <div className="af-panel-anchor" id="contact" aria-hidden="true" />
       <footer className="af-footer af-panel">

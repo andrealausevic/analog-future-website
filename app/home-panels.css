@@ -1,10 +1,11 @@
 .af-home--panels {
+  --af-tab-count: 4;
   --af-tab-height: calc(2.625rem + env(safe-area-inset-bottom, 0px));
   --af-tabs-width: 100%;
   --af-tabs-left: 0px;
   --af-tab-gap: .375rem;
-  --af-tabs-max-width: calc(1600px + 3 * var(--af-tab-gap));
-  --af-tab-width: calc((min(var(--af-tabs-width), var(--af-tabs-max-width)) - 3 * var(--af-tab-gap)) / 4);
+  --af-tabs-max-width: calc(1600px + (var(--af-tab-count) - 1) * var(--af-tab-gap));
+  --af-tab-width: calc((min(var(--af-tabs-width), var(--af-tabs-max-width)) - (var(--af-tab-count) - 1) * var(--af-tab-gap)) / var(--af-tab-count));
   --af-card-title-inset: 8.625rem;
   --af-hero-rise: 60px;
   --af-card-clearance: calc(var(--af-tab-height) + 1.5rem);
@@ -657,4 +658,11 @@
   .af-home--panels .af-panel__clip {
     border-top: 1px solid var(--af-tab-edge, var(--af-panel-edge));
   }
+}
+
+/* The paused approach card stays in source; the remaining tabs share its space. */
+.af-home--panels[data-af-hide-approach] { --af-tab-count: 3; }
+.af-home--panels[data-af-hide-approach] > .af-footer {
+  --af-panel-level: 3;
+  --af-tab-index: 2;
 }
