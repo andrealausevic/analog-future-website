@@ -26,6 +26,7 @@ main :is(.cadence-hero__meta, .cubed-meta, .earthen-hero__meta,
     height: auto;
     min-height: 0;
     overflow: visible;
+    border-left: 0;
     border-radius: 0;
     box-shadow: none;
   }
@@ -34,12 +35,18 @@ main :is(.cadence-hero__meta, .cubed-meta, .earthen-hero__meta,
   main.af-home--panels > .af-panel-anchor { scroll-margin-top: 72px; }
   main.af-home--panels .af-panel__clip { height: auto; overflow: visible; }
   main.af-home--panels .af-panel__clip > div { transform: none; will-change: auto; }
-  main.af-home--panels .af-hero__copy { width: max-content; max-width: 100%; align-items: flex-start; text-align: left; }
-  main.af-home--panels .af-hero__context { justify-content: flex-start; text-align: left; }
-  main.af-home--panels .af-hero h1 { text-align: left; }
   main.af-home--panels .af-footer,
   main.af-home--panels .af-footer__inner { min-height: 0; }
-  main.af-home--panels .af-footer__inner { padding-bottom: 36px; }
+  main.af-home--panels .af-footer__inner { padding: 2rem var(--af-gutter) 36px; }
+
+  /* Keep the last project and contact invitation close in normal mobile flow. */
+  main.af-home--panels .af-project-grid > .af-project-card:last-child .af-project-card__content {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  main.af-home--panels .af-work__inner { padding-bottom: 2rem; }
+  main.af-home--panels .af-footer__cta { margin-top: 0; }
 
   /* Headers stay available throughout every mobile case study. */
   main:is(.cadence-page, .cubed-page, .earthen-page, .valmia-page, .coolbuilding-page, .ss-case, .wc-page) { overflow: clip; }

@@ -54,7 +54,7 @@ export default function StudioPage() {
         <p className="studio-label">04 / Start a conversation</p>
         <div className="studio-contact__main">
           <h2>Have an idea or question?</h2>
-          <a href="mailto:andrea.lausevic@gmail.com?subject=Hello%20Analog%20Future">Let&apos;s talk <span aria-hidden="true">↗</span></a>
+          <a href="mailto:info@analogfuture.dev?subject=Hello%20Analog%20Future">Let&apos;s talk <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.125em" }}><path d="M3 13 13 3M3 3h10v10" /></svg></span></a>
         </div>
         <footer className="studio-contact__footer">
           <span>© Analog Future</span>

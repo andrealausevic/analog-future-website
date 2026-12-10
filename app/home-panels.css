@@ -1,9 +1,11 @@
 .af-home--panels {
+  --af-tab-count: 4;
   --af-tab-height: calc(2.625rem + env(safe-area-inset-bottom, 0px));
   --af-tabs-width: 100%;
   --af-tabs-left: 0px;
   --af-tab-gap: .375rem;
-  --af-tab-width: calc((var(--af-tabs-width) - 3 * var(--af-tab-gap)) / 4);
+  --af-tabs-max-width: calc(1600px + (var(--af-tab-count) - 1) * var(--af-tab-gap));
+  --af-tab-width: calc((min(var(--af-tabs-width), var(--af-tabs-max-width)) - (var(--af-tab-count) - 1) * var(--af-tab-gap)) / var(--af-tab-count));
   --af-card-title-inset: 8.625rem;
   --af-hero-rise: 60px;
   --af-card-clearance: calc(var(--af-tab-height) + 1.5rem);
@@ -23,11 +25,13 @@
 }
 
 .af-home--panels > .af-panel {
+  --af-panel-radius: clamp(20px, 2.2vw, 32px);
   position: relative;
   z-index: var(--af-panel-level);
   overflow: visible;
   border-top: 1px solid var(--af-panel-edge);
-  border-radius: clamp(20px, 2.2vw, 32px) clamp(20px, 2.2vw, 32px) 0 0;
+  border-left: 1px solid var(--af-panel-edge);
+  border-radius: var(--af-panel-radius) var(--af-panel-radius) 0 0;
   box-shadow: 0 -18px 48px rgba(0, 0, 0, .2);
 }
 
@@ -60,6 +64,8 @@
   --af-tab-index: 3;
   --af-panel-color: var(--af-charcoal);
   --af-panel-edge: rgba(255, 255, 255, .3);
+  /* A flush tab and card share a square right edge. A wider card has room for its corner. */
+  border-top-right-radius: clamp(0px, calc(100% - var(--af-tabs-max-width)), var(--af-panel-radius)) var(--af-panel-radius);
 }
 
 .af-panel__tab {
@@ -90,15 +96,6 @@
   text-transform: uppercase;
 }
 
-.af-panel__tab-number {
-  padding-right: .75rem;
-  border-right: 1px solid currentColor;
-  font-size: .5625rem;
-  font-variant-numeric: tabular-nums;
-  opacity: .65;
-}
-
-.af-panel__tab[aria-current="location"] .af-panel__tab-number { opacity: 1; }
 .af-panel__tab[aria-current="location"] > span:last-child {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -118,12 +115,20 @@
 .af-home--panels .af-hero__inner { min-height: max(100svh, 42rem); }
 
 .af-home--panels .af-hero__inner {
+  --af-hero-wordmark-size: clamp(7.5rem, 14vw, 13rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: end;
   align-content: center;
   column-gap: clamp(3rem, 5vw, 5rem);
   padding-block: clamp(3rem, 7svh, 4.25rem) calc(var(--af-tab-height) + 6rem);
+}
+
+@media (832px < width <= 1512px) {
+  .af-home--panels .af-hero__inner {
+    grid-template-columns: minmax(0, calc(var(--af-hero-wordmark-size) * 3.65)) max-content;
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
 }
 
 .af-hero__copy { min-width: 0; }
@@ -133,6 +138,7 @@
 }
 
 .af-home--panels .af-hero__context {
+  text-transform: none;
   position: static;
   display: flex;
   flex-wrap: wrap;
@@ -151,10 +157,11 @@
 .af-home--panels .af-hero h1 {
   position: static;
   margin: 2.65rem 0 0;
-  font-size: clamp(7.5rem, 14vw, 13rem);
+  font-size: var(--af-hero-wordmark-size);
 }
 
 .af-home--panels .af-hero h1 em {
+  margin-top: .14em;
   margin-left: .6em;
   color: var(--af-lavender);
 }
@@ -167,27 +174,24 @@
 }
 
 .af-home--panels .af-hero__services {
-  --af-service-indent: 1.45rem;
   position: static;
   display: grid;
   row-gap: .6em;
   margin: 0;
   justify-self: end;
-  font-size: clamp(.7rem, .85vw, .85rem);
   line-height: 1.5;
-}
-
-.af-home--panels .af-hero__services li {
-  display: grid;
-  grid-template-columns: var(--af-service-indent) minmax(0, 1fr);
 }
 
 .af-home--panels .af-hero__services .af-hero__service-name { width: auto; }
 
-@media (min-width: 833px) {
+@media (width > 832px) {
   .af-home--panels .af-hero__services {
+    font: 400 var(--af-body-size) / var(--af-body-leading) var(--af-body-font);
+    letter-spacing: normal;
+    text-transform: none;
     transform: translateY(.4em);
   }
+  .af-home--panels .af-hero__service-number { display: none; }
 }
 
 
@@ -222,11 +226,14 @@
   padding-bottom: calc(3.45rem + var(--af-card-clearance));
 }
 
-.af-footer__studio {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: .75rem;
+.af-footer__location a {
+  color: var(--af-lavender-light);
+  white-space: nowrap;
+}
+
+@media (width > 832px) {
+  .af-footer__email { grid-area: 1 / 2; }
+  .af-footer__location { grid-area: 1 / 3; }
 }
 
 .af-home--panels .af-manifesto__inner {
@@ -237,7 +244,7 @@
 }
 
 .af-home--panels .af-manifesto h2 {
-  font-size: clamp(2.55rem, 3.587vw, 3.06rem);
+  font-size: clamp(2.04rem, 2.8696vw, 2.448rem);
 }
 
 .af-studio-teaser {
@@ -279,20 +286,57 @@
   min-height: 0;
   padding: clamp(1.5rem, 3vw, 2.25rem);
 }
-.af-home--panels .af-feature-project__content > .af-micro:first-child,
 .af-home--panels .af-feature-project__category,
 .af-home--panels .af-feature-project h3,
 .af-home--panels .af-feature-project__description,
 .af-home--panels .af-feature-project__services { position: static; }
-.af-home--panels .af-feature-project__content > .af-micro:first-child { margin: 0; }
-.af-home--panels .af-feature-project__category { margin-top: 1.25rem; }
+.af-home--panels .af-feature-project__category { margin: 0; }
 .af-home--panels .af-feature-project h3 { margin-top: 2rem; }
-.af-home--panels .af-feature-project__description { margin-top: 1.25rem; margin-bottom: 1.5rem; }
+.af-home--panels .af-feature-project__description {
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, .68);
+}
 .af-home--panels .af-feature-project__services { margin-top: auto; padding-top: 1rem; }
 
 .af-home--panels .af-work__inner {
   height: auto;
   padding-bottom: calc(var(--af-card-clearance) + 2.625rem);
+}
+
+@media (832px < width <= 960px) {
+  .af-home--panels .af-project-card__content { padding-inline-end: .75rem; }
+}
+
+/* Keep project photographs clear of artificial fog and sunlight. */
+.af-project-card__fog,
+.af-project-card__sunlight { display: none; }
+
+.af-project-card__pulses {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .af-project-card__pulses {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .af-project-card__pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: af-thumb-pulse 8.4s ease-in-out infinite;
+  }
+  .af-project-card__pulse-halo { filter: blur(5px); }
+}
+
+@keyframes af-thumb-pulse {
+  0%, 31%, 100% { opacity: 0; transform: scale(.45); }
+  8%, 22% { opacity: 1; transform: scale(1.12); }
+  15% { opacity: .65; transform: scale(.85); }
 }
 
 .af-home--panels .af-approach__inner {
@@ -341,8 +385,8 @@
   .af-home--panels[data-af-panels="ready"] .af-panel__clip { height: 100%; }
 
   .af-home--panels[data-af-panels="ready"] .af-panel__clip > div {
-    transform: translate3d(0, var(--af-panel-content-offset, 0px), 0);
-    will-change: transform;
+    transform: translateY(var(--af-panel-content-offset, 0px));
+    will-change: auto;
   }
 
   .af-home--panels[data-af-panels="ready"] > .af-panel-spacer {
@@ -368,8 +412,6 @@
     letter-spacing: .04em;
   }
 
-  .af-panel__tab-number { display: none; }
-
   .af-home--panels > .af-panel {
     border-radius: 20px 20px 0 0;
     box-shadow: 0 -10px 28px rgba(0, 0, 0, .13);
@@ -380,14 +422,29 @@
   .af-studio-teaser { margin-top: 1.25rem; }
   .af-home--panels .af-feature-project { height: auto; }
   .af-home--panels .af-feature-project__artwork { aspect-ratio: 836 / 600; }
-  .af-home--panels .af-feature-project__content { padding: 2rem; }
+  .af-home--panels .af-feature-project__content { padding: 2rem 1.25rem; }
+  .af-home--panels .af-footer__meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .625rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+  }
+  .af-footer__meta .af-wordmark { margin-bottom: .75rem; }
+  .af-footer__email { justify-self: start; }
+  .af-footer__back {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-self: end;
+    margin-top: .75rem;
+  }
   .af-home--panels .af-approach__inner { min-height: auto; }
-  .af-home--panels .af-manifesto h2 { font-size: clamp(2.2525rem, 6.8vw, 3.4rem); }
+  .af-home--panels .af-manifesto h2 { font-size: clamp(1.802rem, 5.44vw, 2.72rem); }
 }
 
 @media (max-width: 576px) {
-  .af-home--panels .af-manifesto h2 { font-size: clamp(2.0825rem, 10.2vw, 2.89rem); }
-  .af-home--panels .af-feature-project__content { padding: 1.5rem; }
+  .af-home--panels .af-manifesto h2 { font-size: clamp(1.666rem, 8.16vw, 2.312rem); }
+  .af-home--panels .af-feature-project__content { padding-block: 1.5rem; }
   .af-home--panels .af-feature-project h3 { margin-top: 2rem; }
   .af-home--panels .af-feature-project__services { margin-top: 2rem; }
   .af-home--panels .af-footer__cta { font-size: clamp(2rem, 8vw, 2.75rem); }
@@ -420,7 +477,7 @@
   margin-top: 4rem;
 }
 
-/* The mobile opening is a centered wordmark, with no competing illustration. */
+/* Align the mobile opening to the page gutter. */
 .af-home-mobile-nav { display: none; }
 
 @media (max-width: 832px) {
@@ -428,8 +485,7 @@
   .af-home--panels .af-hero__inner { min-height: 100svh; }
   .af-home--panels .af-hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, max-content);
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     row-gap: clamp(18px, 5svh, 40px);
     padding-block: calc(44px + max(1rem, env(safe-area-inset-bottom, 0px)));
@@ -439,18 +495,26 @@
     display: flex;
     width: 100%;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
   }
-  .af-home--panels .af-hero__context { justify-content: center; max-width: 100%; }
+  .af-home--panels .af-hero__context {
+    justify-content: flex-start;
+    max-width: 100%;
+    text-transform: none;
+  }
   .af-home--panels .af-hero__context p { white-space: normal; text-wrap: balance; }
   .af-home--panels .af-hero h1 {
     margin: clamp(18px, 5svh, 40px) 0 0;
     font-size: clamp(84px, min(24vw, 23svh), 150px);
-    text-align: center;
+    text-align: left;
   }
   .af-home--panels .af-hero h1 em { margin-left: 0; }
-  .af-home--panels .af-hero__services { width: 100%; margin: 0; font-size: 11px; text-align: left; }
+  .af-home--panels .af-hero__services { width: 100%; margin: 0; font-size: 13px; text-align: left; }
+  .af-home--panels .af-hero__services li {
+    display: grid;
+    grid-template-columns: 1.45rem minmax(0, 1fr);
+  }
   .af-home--panels .af-process-card { min-height: 0; padding: 24px; }
   .af-home--panels .af-process-card__copy { margin-top: 32px; }
   .af-home--panels .af-process-card__copy > p { min-height: 0; }
@@ -490,4 +554,115 @@
 
 @media (prefers-reduced-motion: reduce) {
   .af-home-mobile-nav { transition: none; }
+}
+
+/* Retire covered artwork without removing the tabs or changing reading distance. */
+@media (min-width: 833px) and (prefers-reduced-motion: no-preference) {
+  .af-home--panels[data-af-panels="ready"][data-af-hero-covered] > .af-hero,
+  .af-home--panels[data-af-panels="ready"] > .af-panel[data-af-covered] > .af-panel__clip {
+    visibility: hidden;
+  }
+}
+
+/* Contact links share a baseline and remain separate, comfortable touch targets. */
+@media (max-width: 832px) {
+  .af-home--panels .af-footer__meta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand brand" "location location" "email back";
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: .625rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    font-size: .875rem;
+  }
+  .af-footer__meta .af-wordmark { grid-area: brand; margin-bottom: .75rem; }
+  .af-footer__meta .af-footer__location { grid-area: location; }
+  .af-footer__meta .af-footer__email,
+  .af-footer__meta .af-footer__back {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    align-self: center;
+    margin: 0;
+  }
+  .af-footer__meta .af-footer__email {
+    grid-area: email;
+    justify-self: start;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .af-footer__meta .af-footer__back {
+    grid-area: back;
+    justify-self: end;
+    white-space: nowrap;
+    text-align: right;
+  }
+}
+
+/* Section tabs supply the titles; content retains its intended grid position. */
+.af-home--panels .af-manifesto h2 { grid-column: 2 / -1; }
+.af-home--panels .af-approach h2 {
+  grid-column: 1 / -1;
+  max-width: 46rem;
+  margin: 0;
+  justify-self: start;
+}
+@media (max-width: 832px) {
+  .af-home--panels .af-manifesto h2 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 832px) {
+  .af-home--panels .af-hero__services li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep the invitation on one line, with the entire CTA acting as an email link. */
+.af-home--panels .af-footer__cta { width: min(56rem, 100%); }
+.af-home--panels .af-footer__cta > span:first-child {
+  white-space: nowrap;
+  font-size: clamp(1.05rem, 4.7vw, 3.75rem);
+}
+.af-home--panels .af-footer__cta:is(:hover, :focus-visible) > span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+
+/* The gray tab ends exactly at the card's single shared top edge. */
+.af-home--panels > .af-panel {
+  margin-inline: 0;
+  width: 100%;
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.af-home--panels .af-panel__clip {
+  position: relative;
+  z-index: 1;
+  border-radius: 0;
+  background: inherit;
+  background-blend-mode: inherit;
+}
+.af-home--panels .af-panel__tab {
+  z-index: 0;
+  left: calc(var(--af-tabs-left) + var(--af-tab-index) * (var(--af-tab-width) + var(--af-tab-gap)) - 1px);
+  transform: none;
+  box-shadow: none;
+  background-image: var(--af-background-grain);
+  background-size: 256px 256px;
+  background-repeat: repeat;
+  background-blend-mode: soft-light;
+}
+
+@media (min-width: 833px) {
+  .af-home--panels .af-panel__clip {
+    border-top: 1px solid var(--af-tab-edge, var(--af-panel-edge));
+  }
+}
+
+/* The paused approach card stays in source; the remaining tabs share its space. */
+.af-home--panels[data-af-hide-approach] { --af-tab-count: 3; }
+.af-home--panels[data-af-hide-approach] > .af-footer {
+  --af-panel-level: 3;
+  --af-tab-index: 2;
 }
